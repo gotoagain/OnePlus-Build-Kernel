@@ -1,4 +1,4 @@
-Build KSU Devtmpfs Diag
+name: Build KSU Devtmpfs Diag
 on:
   workflow_dispatch:
     inputs:
