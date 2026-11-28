@@ -1,4 +1,4 @@
-Build KSU Pidns Diag
+name: Build KSU Pidns Diag
 on:
   workflow_dispatch:
     inputs:
