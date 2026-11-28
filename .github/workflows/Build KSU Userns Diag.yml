@@ -1,4 +1,4 @@
-Build KSU Userns Diag
+name: Build KSU Userns Diag
 on:
   workflow_dispatch:
     inputs:
