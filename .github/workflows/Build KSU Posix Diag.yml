@@ -1,4 +1,4 @@
-Build KSU Posix Diag
+name: Build KSU Posix Diag
 on:
   workflow_dispatch:
     inputs:
