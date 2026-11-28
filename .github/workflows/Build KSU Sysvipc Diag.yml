@@ -1,4 +1,4 @@
-Build KSU Sysvipc Diag
+name: Build KSU Sysvipc Diag
 on:
   workflow_dispatch:
     inputs:
