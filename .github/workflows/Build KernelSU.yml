@@ -367,6 +367,29 @@ jobs:
 
           echo "✅ 所有补丁应用完成"
 
+      - name: "🐳 Setup Droidspaces | 配置 Droidspaces"
+        if: ${{ github.event.inputs.KERNEL_VERSION == '5.10' }}
+        run: |
+          cd kernel_workspace/kernel_platform/common
+          echo "⬇️ 下载 Droidspaces 5.10 补丁..."
+          wget -q "https://raw.githubusercontent.com/Goldzxcbug/Droidspaces_Kernel_patch/refs/heads/main/OKI/5.10/OKI-5.10-sysvipc_kabi_6_7_8.patch"
+          wget -q "https://raw.githubusercontent.com/Goldzxcbug/Droidspaces_Kernel_patch/refs/heads/main/OKI/5.10/OKI_5.10_posix.patch"
+          echo "🔧 应用 Droidspaces 5.10 补丁..."
+          patch -p1 -F 3 < OKI-5.10-sysvipc_kabi_6_7_8.patch
+          patch -p1 -F 3 < OKI_5.10_posix.patch
+          echo "📝 追加 Droidspaces 内核配置..."
+          {
+            echo "CONFIG_SYSVIPC=y"
+            echo "CONFIG_POSIX_MQUEUE=y"
+            echo "CONFIG_IPC_NS=y"
+            echo "CONFIG_PID_NS=y"
+            echo "CONFIG_DEVTMPFS=y"
+            echo "CONFIG_USER_NS=y"
+            echo "CONFIG_CGROUP_DEVICE=y"
+            echo "CONFIG_CGROUP_PIDS=y"
+          } >> arch/arm64/configs/gki_defconfig
+          echo "✅ Droidspaces 配置完成"
+
       - name: "⚙️ Apply SCHED Patch | 应用风驰补丁"
         if: ${{ github.event.inputs.KERNEL_VERSION == '6.6' }}
         run: |
